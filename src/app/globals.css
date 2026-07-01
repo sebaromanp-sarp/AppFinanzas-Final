@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Paleta — inspirada en un libro de cuentas doméstico: papel, tinta y los
+     colores reales de cada servicio (agua, luz, gas) */
+  --color-paper: #F1F2ED;
+  --color-surface: #FFFFFF;
+  --color-ink: #1C2B2E;
+  --color-ink-soft: #4B5A5C;
+  --color-line: #DEDACD;
+  --color-primary: #1F5C52;
+  --color-primary-soft: #E4ECE8;
+  --color-warn: #C9772F;
+  --color-warn-soft: #F6E9DA;
+  --color-danger: #B14A2E;
+  --color-danger-soft: #F5E3DC;
+
+  --color-water: #3B7DA8;
+  --color-water-soft: #E2EDF3;
+  --color-light: #C9772F;
+  --color-light-soft: #F6E9DA;
+  --color-gas: #B14A2E;
+  --color-gas-soft: #F5E3DC;
+  --color-income: #1F5C52;
+  --color-income-soft: #E4ECE8;
+  --color-extra: #6B5680;
+  --color-extra-soft: #ECE7F0;
+
+  --font-display: ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  font-feature-settings: "tnum" 1;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cinta perforada — referencia visual sutil al "talón" de una boleta/factura */
+.ledger-edge {
+  background-image: radial-gradient(circle, var(--color-paper) 2.5px, transparent 2.6px);
+  background-size: 14px 14px;
+  background-position: -3px center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .transition-base {
+    transition: all 150ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::selection {
+  background: var(--color-primary);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
